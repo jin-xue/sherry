@@ -1,0 +1,9 @@
+node_modules/
+.vercel/
+.gstack/
+
+# Widget project (built output is checked-in/used by root index.html)
+lanyard-widget/node_modules/
+
+# macOS
+.DS_Store

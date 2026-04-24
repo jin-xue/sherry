@@ -1,0 +1,327 @@
+/**
+ * Services 区块 — 尺寸规格 + 样式（从 index.html 提取）
+ * 类名：section.services-section / .container / .services-grid / .cards-grid / .service-card / .card-icon
+ *
+ * ── 布局尺寸（由 CSS 决定；视口不同则总宽高会变）──
+ *
+ * .container
+ *   max-width: 1200px
+ *   水平 padding: clamp(1.25rem, 5vw, 3rem)   // 约 20px ~ 48px
+ *
+ * section.services-section
+ *   垂直 padding: clamp(64px, 9vw, 110px) 0   // 上下各一段「区块间距」
+ *
+ * .services-grid（桌面默认两列）
+ *   display: grid
+ *   grid-template-columns: 1fr 1.2fr       // 左文案列 : 右卡片列 ≈ 1 : 1.2
+ *   column-gap: clamp(2rem, 5vw, 4rem)      // 约 32px ~ 64px
+ *   align-items: start
+ *   ≤1023px: 单列 grid-template-columns: 1fr
+ *
+ * .services-left
+ *   padding-top: 8px
+ *
+ * .section-desc（左侧段落）
+ *   max-width: 360px
+ *   margin-bottom: 2rem
+ *
+ * .cards-grid
+ *   display: grid
+ *   grid-template-columns: 1fr 1fr         // 2×2 卡片阵
+ *   gap: 14px
+ *   ≤767px: 单列 grid-template-columns: 1fr
+ *
+ * .service-card
+ *   padding: clamp(20px, 3vw, 28px)         // 内边距随视口略变
+ *   border-radius: 16px  (--radius-card)
+ *   border: 1px solid var(--color-border)
+ *   hover: translateY(-3px)
+ *
+ * .card-icon（图标容器）
+ *   width × height: 40px × 40px
+ *   border-radius: 10px
+ *   margin-bottom: 16px
+ *   内嵌 SVG 建议: 20×20（与 index 一致）
+ *
+ * .card-title
+ *   font-size: 1.05rem
+ *   margin-bottom: 10px
+ *
+ * .card-desc
+ *   font-size: 0.83rem
+ *   line-height: 1.65
+ *   margin-bottom: 16px
+ *
+ * .card-link
+ *   font-size: 0.8rem
+ *   gap: 4px → hover 8px
+ *
+ * 你在 DevTools 里看到的单卡约 388×258、icon 40×40，与以上规则一致（宽度来自栅格分配，高度由文案行数决定）。
+ */
+
+/* ── 依赖变量（复制到目标页 :root 或前置） ── */
+:root {
+  --color-bg: #0d0d0d;
+  --color-surface: #141414;
+  --color-surface-2: #1c1c1c;
+  --color-text: #f5f5f5;
+  --color-text-muted: #888888;
+  --color-border: rgba(255, 255, 255, 0.07);
+  --color-border-hover: rgba(255, 255, 255, 0.15);
+  --color-accent: #7b9cff;
+  --color-accent-rgb: 123, 156, 255;
+  --color-card-feat-bg: #bfd0ff;
+  --color-card-feat-text: #0d1a3a;
+  --radius-card: 16px;
+  --radius-btn: 8px;
+  --container: 1200px;
+  --section-gap: clamp(64px, 9vw, 110px);
+}
+
+/* 与 index 一致的版心（Services 外层） */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 5vw, 3rem);
+}
+
+.services-section {
+  padding: var(--section-gap) 0;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.services-left {
+  padding-top: 8px;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.section-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--color-text);
+  margin-bottom: 1.25rem;
+}
+
+.section-desc {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.75;
+  max-width: 360px;
+  margin-bottom: 2rem;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 11px 22px;
+  border-radius: var(--radius-btn);
+  transition: border-color 0.25s, background 0.25s, transform 0.2s;
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-border-hover);
+  background: var(--color-surface-2);
+  transform: translateY(-1px);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.service-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: clamp(20px, 3vw, 28px);
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  transition: border-color 0.3s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    280px circle at var(--mx, -500px) var(--my, -500px),
+    rgba(var(--color-accent-rgb), 0.13),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.service-card:hover {
+  border-color: var(--color-border-hover);
+  transform: translateY(-3px);
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+.service-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.service-card.featured {
+  background: var(--color-card-feat-bg);
+  border-color: var(--color-card-feat-bg);
+  color: var(--color-card-feat-text);
+}
+
+.service-card.featured::before {
+  background: radial-gradient(
+    280px circle at var(--mx, -500px) var(--my, -500px),
+    rgba(255, 255, 255, 0.4),
+    transparent 70%
+  );
+}
+
+.service-card.featured:hover {
+  border-color: #a0baff;
+}
+
+.card-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.08);
+  margin-bottom: 16px;
+}
+
+.service-card:not(.featured) .card-icon {
+  background: rgba(var(--color-accent-rgb), 0.12);
+}
+
+.service-card:not(.featured) .card-icon svg {
+  color: var(--color-accent);
+}
+
+.card-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+
+.card-desc {
+  font-size: 0.83rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  margin-bottom: 16px;
+}
+
+.service-card.featured .card-desc {
+  color: rgba(13, 26, 58, 0.65);
+}
+
+.card-link {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: gap 0.2s;
+}
+
+.service-card.featured .card-link {
+  color: var(--color-card-feat-text);
+  opacity: 0.7;
+}
+
+.card-link:hover {
+  gap: 8px;
+}
+
+@media (max-width: 1023px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-left {
+    max-width: 100%;
+  }
+
+  .section-desc {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 入场动画（index 中 .services-left / .service-card 使用） */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 0.1s;
+}
+
+.reveal-delay-2 {
+  transition-delay: 0.2s;
+}
+
+.reveal-delay-3 {
+  transition-delay: 0.3s;
+}
+
+.reveal-delay-4 {
+  transition-delay: 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

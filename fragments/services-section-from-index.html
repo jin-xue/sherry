@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services section (from index.html)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ── 与 index.html 一致的变量与基础（可只复制 <style> 内从 :root 到 .card-link 及媒体查询） ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    :root {
+      --color-bg:               #0D0D0D;
+      --color-bg-rgb:           13, 13, 13;
+      --color-surface:          #141414;
+      --color-surface-2:        #1C1C1C;
+      --color-text:             #F5F5F5;
+      --color-text-rgb:         245, 245, 245;
+      --color-text-muted:       #888888;
+      --color-text-sub:         #555555;
+      --color-border:           rgba(255,255,255,0.07);
+      --color-border-hover:     rgba(255,255,255,0.15);
+      --color-accent:           #7B9CFF;
+      --color-accent-rgb:       123, 156, 255;
+      --color-accent-light:     #C5D4FF;
+      --color-accent-glow:      rgba(123, 156, 255, 0.25);
+      --color-card-feat-bg:     #BFD0FF;
+      --color-card-feat-text:   #0D1A3A;
+      --radius-card:            16px;
+      --radius-btn:             8px;
+      --container:              1200px;
+      --section-gap:            clamp(64px, 9vw, 110px);
+    }
+
+    .container {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 5vw, 3rem);
+    }
+
+    .services-section { padding: var(--section-gap) 0; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
+    }
+    .services-left { padding-top: 8px; }
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--color-text);
+      margin-bottom: 1.25rem;
+    }
+    .section-desc {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      line-height: 1.75;
+      max-width: 360px;
+      margin-bottom: 2rem;
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      padding: 11px 22px;
+      border-radius: var(--radius-btn);
+      transition: border-color 0.25s, background 0.25s, transform 0.2s;
+    }
+    .btn-secondary:hover {
+      border-color: var(--color-border-hover);
+      background: var(--color-surface-2);
+      transform: translateY(-1px);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .service-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      padding: clamp(20px, 3vw, 28px);
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      transition: border-color 0.3s, transform 0.35s cubic-bezier(0.16,1,0.3,1);
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(280px circle at var(--mx, -500px) var(--my, -500px),
+        rgba(var(--color-accent-rgb), 0.13), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .service-card:hover { border-color: var(--color-border-hover); transform: translateY(-3px); }
+    .service-card:hover::before { opacity: 1; }
+    .service-card > * { position: relative; z-index: 1; }
+
+    .service-card.featured {
+      background: var(--color-card-feat-bg);
+      border-color: var(--color-card-feat-bg);
+      color: var(--color-card-feat-text);
+    }
+    .service-card.featured::before {
+      background: radial-gradient(280px circle at var(--mx, -500px) var(--my, -500px),
+        rgba(255,255,255,0.4), transparent 70%);
+    }
+    .service-card.featured:hover { border-color: #A0BAFF; }
+
+    .card-icon {
+      width: 40px; height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.08);
+      margin-bottom: 16px;
+    }
+    .service-card:not(.featured) .card-icon {
+      background: rgba(var(--color-accent-rgb), 0.12);
+    }
+    .service-card:not(.featured) .card-icon svg { color: var(--color-accent); }
+
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+    .card-desc {
+      font-size: 0.83rem;
+      line-height: 1.65;
+      color: var(--color-text-muted);
+      margin-bottom: 16px;
+    }
+    .service-card.featured .card-desc { color: rgba(13,26,58,0.65); }
+    .card-link {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--color-accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: gap 0.2s;
+    }
+    .service-card.featured .card-link { color: var(--color-card-feat-text); opacity: 0.7; }
+    .card-link:hover { gap: 8px; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.7s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    @media (max-width: 1023px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .services-left { max-width: 100%; }
+      .section-desc { max-width: 100%; }
+    }
+    @media (max-width: 767px) {
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       以下 HTML 与 个人网站/index.html 中 SERVICES 区块一致（含 data-i18n）
+       若目标页无 i18n：删掉各 data-i18n，只保留标签内默认文案即可。
+       「查看全部服务」按钮：index 使用 scrollToContact()；此处改为锚点示例。
+  ══════════════════════════════════════════════════════════════════ -->
+  <section class="services-section" id="services">
+    <div class="container">
+      <div class="services-grid">
+        <div class="services-left reveal">
+          <span class="section-eyebrow" data-i18n="svc_eyebrow">What I do</span>
+          <h2 class="section-title" data-i18n="svc_title">Design that makes your product unforgettable.</h2>
+          <p class="section-desc" data-i18n="svc_desc">
+            I work with startups and established brands to craft visual identities and digital experiences that convert, engage, and endure.
+          </p>
+          <a href="#contact" class="btn-secondary">
+            <span data-i18n="svc_more">View all services</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="cards-grid">
+          <div class="service-card featured reveal reveal-delay-1">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D1A3A" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Brand Identity</h3>
+            <p class="card-desc">Logo, typography, color systems, and brand guidelines that tell your story across every touchpoint.</p>
+            <a href="#" class="card-link">Read more →</a>
+          </div>
+
+          <div class="service-card reveal reveal-delay-2">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+              </svg>
+            </div>
+            <h3 class="card-title">UI / UX Design</h3>
+            <p class="card-desc">End-to-end product design from wireframes to polished high-fidelity interfaces that users love.</p>
+            <a href="#" class="card-link">Read more →</a>
+          </div>
+
+          <div class="service-card reveal reveal-delay-3">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Motion Design</h3>
+            <p class="card-desc">Micro-interactions, animated transitions, and brand motion guidelines that breathe life into your product.</p>
+            <a href="#" class="card-link">Read more →</a>
+          </div>
+
+          <div class="service-card reveal reveal-delay-4">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Design Consulting</h3>
+            <p class="card-desc">Strategic design audits, design system setup, and team workshops that level up your in-house design capability.</p>
+            <a href="#" class="card-link">Read more →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="contact" style="height:1px"></div>
+
+  <script>
+    (function () {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in-view');
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+    })();
+
+    var rafPending = false;
+    document.querySelectorAll('.service-card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(function () {
+          var rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+          rafPending = false;
+        });
+      });
+      card.addEventListener('pointerleave', function () {
+        card.style.setProperty('--mx', '-999px');
+        card.style.setProperty('--my', '-999px');
+      });
+    });
+  </script>
+</body>
+</html>

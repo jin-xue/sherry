@@ -1,0 +1,29 @@
+.about-lanyard-root {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.about-lanyard-root canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.about-lanyard-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
